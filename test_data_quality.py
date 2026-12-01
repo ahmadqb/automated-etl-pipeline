@@ -35,7 +35,7 @@ def test_no_duplicate_items(sales):
 
 
 def test_prices_positive(sales):
-    assert (sales['price'] > 0).all()
+    assert (sales['price'] > 1000).all()
 
 
 def test_freight_not_negative(sales):
