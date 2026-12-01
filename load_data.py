@@ -1,10 +1,8 @@
 import pandas as pd
-from sqlalchemy import create_engine
 
-import os
-DB_HOST = os.getenv('DB_HOST', 'localhost')
-DB_PORT = os.getenv('DB_PORT', '5433')
-engine = create_engine(f'postgresql+psycopg2://admin:password123@{DB_HOST}:{DB_PORT}/ecommerce_db')
+
+from db import get_engine
+engine = get_engine()
 
 # CSV file paths and corresponding table names
 tables = {
