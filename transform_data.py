@@ -3,7 +3,8 @@ from sqlalchemy import create_engine
 
 import os
 DB_HOST = os.getenv('DB_HOST', 'localhost')
-engine = create_engine(f'postgresql://admin:password123@{DB_HOST}:5432/ecommerce_db')
+DB_PORT = os.getenv('DB_PORT', '5433')
+engine = create_engine(f'postgresql+psycopg2://admin:password123@{DB_HOST}:{DB_PORT}/ecommerce_db')
 
 # 1. Read the raw tables FROM THE DATABASE 
 print("Reading tables from PostgreSQL...")
