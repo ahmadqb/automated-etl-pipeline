@@ -11,5 +11,12 @@ pipeline {
         stage('Transform to sales') {
             steps { sh 'python3 transform_data.py' }
         }
+        stage('Data quality tests') {
+            steps { sh 'pytest -v --junitxml=test-report.xml' }
+        }
+    }
+
+    post {
+        always { junit allowEmptyResults: true, testResults: 'test-report.xml' }
     }
 }
