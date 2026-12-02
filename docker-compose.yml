@@ -21,12 +21,29 @@ services:
       - DB_HOST=postgres
       - DB_PORT=5432
       - JAVA_OPTS=-Dhudson.plugins.git.GitSCM.ALLOW_LOCAL_CHECKOUT=true
+      - SLACK_WEBHOOK_URL=${SLACK_WEBHOOK_URL}
     volumes:
       - ./:/project
       - jenkins_home:/var/jenkins_home
+    depends_on:
+      - postgres
+  
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    ports:
+      - "15678:5678"
+    environment:
+      - GENERIC_TIMEZONE=Europe/Berlin
+      - TZ=Europe/Berlin
+      - N8N_SECURE_COOKIE=false
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+      - SLACK_WEBHOOK_URL=${SLACK_WEBHOOK_URL}
+    volumes:
+      - n8n_data:/home/node/.n8n
     depends_on:
       - postgres
 
 volumes:
   postgres_data:
   jenkins_home:
+  n8n_data:
