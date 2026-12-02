@@ -56,5 +56,4 @@ def test_delivery_time_not_negative(sales):
 def test_all_states_mapped_to_region(sales):
     assert (sales['customer_region'] != 'Other').all()
 
-def test_slack_alert():
-   assert False, "Testing Slack failure alert"
+
